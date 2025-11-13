@@ -1,0 +1,212 @@
+/* --- การตั้งค่าพื้นฐาน & ฟอนต์ --- */
+body {
+    font-family: 'Kanit', sans-serif;
+    background-color: #FFF0F5;
+    color: #5D4037;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+h1, h2 {
+    color: #E91E63;
+    font-weight: 600;
+}
+
+/* --- 1. สไตล์หน้าแรก (index.html) --- */
+.container {
+    background: #FFFFFF;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.heart {
+    font-size: 5rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+button {
+    background-color: #FF69B4;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* --- 2. สไตล์หน้าการ์ด (card.html) - อัปเดตสำหรับ Mobile --- */
+
+/* กล่องหุ้มการ์ดทั้งหมด */
+.card-container-wrapper {
+    position: relative;
+    width: 380px;
+    height: 500px;
+}
+
+/* 1. ซ่อน Checkbox ที่เราใช้เป็นกลไก */
+.card-toggle-input {
+    display: none;
+}
+
+/* 2. ทำให้ Label (พื้นที่กด) มีขนาดเท่าการ์ด */
+.card-content-label {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    perspective: 1000px; /* ทำให้มีมิติ 3D */
+    cursor: pointer; /* เปลี่ยนเมาส์เป็นรูปมือ */
+}
+
+/* สไตล์ร่วมของด้านหน้าและด้านหลังการ์ด */
+.card-front, .card-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden; /* ซ่อนด้านหลังตอนพลิก */
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+    transition: transform 0.8s; /* นี่คือแอนิเมชันพลิก */
+}
+
+/* ด้านหน้าการ์ด (ปก) */
+.card-front {
+    background: linear-gradient(135deg, #FFD1DC 0%, #FFF0F5 100%);
+    color: #C2185B;
+    border: 3px dashed #FFC0CB;
+    z-index: 2;
+    transform: rotateY(0deg); /* สถานะปกติ */
+}
+
+/* ด้านหลังการ์ด (ด้านใน) */
+.card-back {
+    background: #FFFFF0;
+    color: #5D4037;
+    border: 3px solid #FFECB3;
+    transform: rotateY(180deg); /* ซ่อนไว้ด้านหลัง */
+}
+
+/* 3. นี่คือส่วนสำคัญ: เปลี่ยนตัวสั่งงานจาก :hover เป็น :checked */
+
+/* เมื่อ Checkbox ถูกติ๊ก (โดนแตะ) .card-front ที่อยู่ข้างใน label จะพลิก */
+.card-toggle-input:checked ~ .card-content-label .card-front {
+    transform: rotateY(-180deg);
+}
+
+/* และ .card-back จะพลิกกลับมา */
+.card-toggle-input:checked ~ .card-content-label .card-back {
+    transform: rotateY(0deg);
+}
+
+
+/* --- (สไตล์ย่อยอื่นๆ ไม่เปลี่ยนแปลง) --- */
+
+.card-title {
+    font-size: 2.2rem;
+    color: #E91E63;
+    margin-bottom: 15px;
+}
+
+.card-title-inside {
+    font-size: 2rem;
+    color: #D81B60;
+    margin-bottom: 20px;
+}
+
+.card-greeting {
+    font-size: 1.4rem;
+    color: #FF4081;
+    margin-bottom: 30px;
+}
+
+.card-open-hint {
+    margin-top: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #AD1457;
+    /* ลบแอนิเมชันเด้งๆ ออก เพราะตอนนี้แตะตรงไหนก็ได้ */
+}
+
+.flower-decoration {
+    position: absolute;
+    font-size: 3rem;
+    color: #FF80AB;
+    opacity: 0.7;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+    transform: rotate(-20deg);
+}
+
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    transform: rotate(30deg);
+}
+
+.card-message {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #4E342E;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.card-emphasis {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #E91E63;
+    margin-bottom: 30px;
+}
+
+.card-signature {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #795548;
+    text-align: right;
+    width: 100%;
+    padding-right: 20px;
+}
+
+.card-back .back-link {
+    margin-top: 30px;
+    color: #FF4081;
+    font-size: 1rem;
+    text-decoration: none;
+    font-family: 'Kanit', sans-serif;
+}
+
+.card-back .back-link:hover {
+    color: #AD1457;
+    text-decoration: underline;
+}
